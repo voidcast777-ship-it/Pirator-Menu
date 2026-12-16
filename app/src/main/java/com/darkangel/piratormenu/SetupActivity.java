@@ -76,6 +76,8 @@ public class SetupActivity extends Activity {
                     | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION);
             startActivityForResult(i, REQ_TREE);
         });
+        btn(c, "Open ZArchiver (find folder manually)", v -> openZArchiver());
+        label(c, "ZArchiver cannot return its folder permission to this app. For folders Android blocks in the picker, enable root above and enter the folder path below.", 13);
 
         label(c, "Rooted phone? (optional, most reliable)", 17);
         root = new CheckBox(this);
@@ -107,6 +109,16 @@ public class SetupActivity extends Activity {
         p.edit().putBoolean("root", root.isChecked()).putString("rootDir", rootDir.getText().toString().trim())
                 .putString("pkg", pkg.getText().toString().trim()).putBoolean("relaunch", relaunch.isChecked())
                 .putInt("delay", Math.max(200, d)).apply();
+    }
+
+    private void openZArchiver() {
+        Intent launch = getPackageManager().getLaunchIntentForPackage("ru.zdevs.zarchiver");
+        if (launch == null) launch = getPackageManager().getLaunchIntentForPackage("ru.zdevs.zarchiver.pro");
+        if (launch == null) {
+            Toast.makeText(this, "ZArchiver is not installed", Toast.LENGTH_LONG).show();
+            return;
+        }
+        startActivity(launch);
     }
 
     private void startIcon() {
