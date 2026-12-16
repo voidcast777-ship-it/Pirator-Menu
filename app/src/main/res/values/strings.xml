@@ -1,0 +1,3 @@
+<resources>
+    <string name="acc_desc">Taps the game\'s Exit button (at the position you choose) right before the save file is replaced. Does nothing else.</string>
+</resources>
